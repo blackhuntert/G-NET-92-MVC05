@@ -1,0 +1,34 @@
+@model TrainerDetailsViewModel
+@{
+    ViewData["Title"] = "Delete trainer";
+}
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-trash3"></i></div>
+    <h2>Delete this trainer?</h2>
+    <p>This can't be undone.</p>
+
+    <div class="confirm-summary">
+        <div class="avatar">@Model.Initials</div>
+        <div>
+            <div class="fw-800">@Model.Name</div>
+            <div class="muted" style="font-size:13.5px">@Model.Specialty · @Model.Email</div>
+        </div>
+    </div>
+
+    <div class="callout @(Model.SessionsCount > 0 ? "danger" : "")" style="text-align:left;margin-bottom:22px">
+        <i class="bi @(Model.SessionsCount > 0 ? "bi-exclamation-triangle" : "bi-info-circle")"></i>
+        <div>
+            Trainers who have <strong>any sessions</strong> on record (past or upcoming) can't be deleted, to keep the schedule history intact.
+            @if (Model.SessionsCount > 0)
+            {
+                <br /><strong>@Model.Name has @Model.SessionsCount session(s), so the delete will be refused.</strong>
+            }
+        </div>
+    </div>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="confirm-actions">
+        <a class="btn-r btn-outline-r" asp-action="Details" asp-route-id="@Model.Id">Keep trainer</a>
+        <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash3"></i> Delete</button>
+    </form>
+</div>
