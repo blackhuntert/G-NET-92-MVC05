@@ -81,7 +81,8 @@ public class TrainerController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete([FromRoute] int id, CancellationToken ct)
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
     {
         var result = await _trainerService.DeleteTrainerAsync(id, ct);
         if (result.Success) TempData["SuccessMessage"] = "Trainer deleted successfully";

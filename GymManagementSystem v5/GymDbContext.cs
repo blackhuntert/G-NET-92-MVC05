@@ -2,14 +2,19 @@
 using GymManagementSystem.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymManagementSystem;
+namespace GymManagementSystem_v5;
 
-public class GymDbContext : DbContext
+public class gymDbContext : DbContext
 {
-    public GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { }
+    public gymDbContext(DbContextOptions<gymDbContext> options) : base(options) { }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
-        optionsBuilder.UseSqlServer("Server=.;Database=GymManagementSystemv2Db;Trusted_Connection=True;TrustServerCertificate=true");
+   protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer("Server=.;Database=GymManagementSystemv2Db;Trusted_Connection=True;TrustServerCertificate=true");
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder) =>
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

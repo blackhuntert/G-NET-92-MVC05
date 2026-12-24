@@ -1,15 +1,16 @@
 using System.Linq.Expressions;
 using GymManagementSystem.Entities;
 using GymManagementSystem.Repositories.Interfaces;
+using GymManagementSystem_v5;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.Repositories.Classes;
 
 public class TrainerRepository : ITrainerRepository
 {
-    private readonly GymDbContext _dbContext;
+    private readonly gymDbContext _dbContext;
 
-    public TrainerRepository(GymDbContext dbContext) => _dbContext = dbContext;
+    public TrainerRepository(gymDbContext dbContext) => _dbContext = dbContext;
 
     public async Task<IEnumerable<Trainer>> GetAllAsync(CancellationToken ct = default) =>
         await _dbContext.Trainers.AsNoTracking().OrderBy(t => t.Name).ToListAsync(ct);

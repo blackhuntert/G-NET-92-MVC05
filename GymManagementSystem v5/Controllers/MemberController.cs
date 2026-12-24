@@ -86,7 +86,8 @@ public class MemberController : Controller
     // POST /Member/Delete/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete([FromRoute] int id, CancellationToken ct)
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed([FromRoute] int id, CancellationToken ct)
     {
         var result = await _memberService.DeleteMemberAsync(id, ct);
         if (result.Success) TempData["SuccessMessage"] = "Member deleted successfully";

@@ -6,7 +6,7 @@ using GymManagementSystem.Services.Implementation;
 using GymManagementSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymManagementSystemV4
+namespace GymManagementSystem_v5
 {
     public class Program
     {
@@ -19,7 +19,7 @@ namespace GymManagementSystemV4
 
             builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
-            builder.Services.AddDbContext<GymDbContext>(options =>
+            builder.Services.AddDbContext<gymDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
